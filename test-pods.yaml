@@ -1,0 +1,105 @@
+---
+# 1. Pod без ресурсов
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-no-resources
+  namespace: quota-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+
+---
+# 2. Pod с request 50Mi (ниже min 100Mi)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-low-request
+  namespace: quota-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      resources:
+        requests:
+          memory: 50Mi
+
+---
+# 3. Pod с limit 500Mi (выше max 300Mi)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-high-limit
+  namespace: quota-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      resources:
+        limits:
+          memory: 500Mi
+
+---
+# 4. Pod с request > limit (300Mi > 200Mi)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-invalid-ratio
+  namespace: quota-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      resources:
+        requests:
+          memory: 300Mi
+        limits:
+          memory: 200Mi
+
+---
+# 5. Три пода для проверки квоты
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-1
+  namespace: quota-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      resources:
+        requests:
+          memory: 200Mi
+        limits:
+          memory: 200Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-2
+  namespace: quota-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      resources:
+        requests:
+          memory: 200Mi
+        limits:
+          memory: 200Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-3
+  namespace: quota-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:alpine
+      resources:
+        requests:
+          memory: 200Mi
+        limits:
+          memory: 200Mi
